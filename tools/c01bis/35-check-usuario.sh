@@ -120,7 +120,7 @@ bus_en_proceso() {
 
 # Se comprueban los dos por separado: el cliente y Xephyr se lanzan en momentos
 # distintos y uno puede estar enmascarado y el otro no.
-CPID="$(sudo -u "$U" pgrep -f 'metin2client\.exe' 2>/dev/null | head -n 1 || true)"
+CPID="$(sudo -u "$U" pgrep -x 'metin2client.ex' 2>/dev/null | head -n 1 || true)"
 XPID="$(pgrep -x Xephyr 2>/dev/null | head -n 1 || true)"
 if [ -n "$CPID" ]; then
   bus_en_proceso "metin2client.exe" "$CPID"

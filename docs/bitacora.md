@@ -398,3 +398,44 @@ demás documentos), sino **qué se decidió, qué falló y por qué**.
   `10.10.10.1/24` (normal sin VM conectada). La red histórica ya no aparece.
   Salida en `salidas/2026-12-01-verificacion-golden-red.txt`.
 
+## 2026-12-01 — Fase D: primer texto visible (D01)
+
+- Cerrado C02 y decidido el siguiente bloque: **Fase D**, tocar datos del
+  servidor. Se empieza por un texto visible y reversible, no por código.
+- **D01** (explorar): `share/locale/english/` guarda las quests (~200 `.quest`
+  fuente) y `share/conf/` los nombres; `locale_string*.txt` e `item_names*.txt`
+  también están, pero el cliente pinta sus propios textos. La exploración no
+  edita nada.
+- **D01-bis** (leer candidatos): no hay `.lua` compilado por quest; solo
+  `locale.lua`, `questlib.lua`, `questing.lua`. Hay `python2.7` (2.7.18). Los
+  textos tipo `levelup` o `ingame_message` se resuelven por `gameforge.*` en
+  `locale.lua`, así que la quest solo elige la clave.
+- **D01-ter** (elegir): `goldbar.quest` exige nivel 30, `buy_fishrod` nivel
+  7-17, `blacksmith` depende de la opción de chat del cliente. `hair.quest`
+  tiene `when login` sin condiciones: es el disparador más simple para la
+  primera prueba.
+- **Decisión de método**: D02 no entrega el archivo hecho. El usuario quiere
+  aprender a entrar, editar, verificar y volver atrás; el documento enseña
+  `grep -n`, `sed -n`, `cp -p`, `ee`, `diff` y el reinicio, y la línea la
+  escribe él. Sin acentos: el juego usa una codificación antigua.
+- **Lección de `CONFIG`**: el `CONFIG` del canal lleva la contraseña de
+  MariaDB en claro (`PLAYER_SQL`, `COMMON_SQL`, `LOG_SQL`). No se publica nunca
+  entero; ver la entrada siguiente.
+
+## 2026-12-01 — Una salida publicó credenciales SQL (corregido)
+
+- `salidas/2026-12-01-d01c-quests.txt` incluyó el `CONFIG` del canal y con él
+  las tres líneas `*_SQL` con usuario y contraseña de MariaDB. `sanitize.sh` no
+  cubría ese formato: solo redactó `ADMINPAGE_PASSWORD`.
+- **Corrección**: se redactaron las tres líneas y se reescribió el commit
+  `f04e619` (force-push) para que la credencial no quede en el historial
+  público. El clon de CachyOS se alinea con `git reset --hard origin/main`.
+- `tools/sanitize.sh` añade la regla `^(PLAYER|COMMON|LOG)_SQL:` y avisa si
+  queda alguna credencial tras sanear.
+- **Pendiente (no urgente)**: el laboratorio usa la contraseña por defecto de
+  MariaDB, en un servidor que solo escucha en loopback y vive en un puente
+  aislado. Cambiarla obliga a tocar `db/conf.txt` y los cuatro `CONFIG` del
+  juego; se hará como paso propio, no de pasada.
+- **Regla nueva**: de un `CONFIG` se publican solo las líneas necesarias, y
+  siempre pasando `sanitize.sh` + `git diff` antes del commit.
+

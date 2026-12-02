@@ -47,6 +47,15 @@ YYYY-MM-DD-<hito>-tema.md
 |---|---|
 | `2026-11-23-c02-migracion.md` | Formateo, restauración, fallos y cierre |
 
+### Fase D — tocar el servidor (2026-12-01 →)
+
+| Paso | Tema |
+|---|---|
+| `2026-12-01-d01-texto-visible.md` | D01: explorar dónde viven los textos |
+| `2026-12-01-d01b-leer-candidatos.md` | D01-bis: quests, `locale.lua` y Python |
+| `2026-12-01-d01c-quests.md` | D01-ter: quests candidatas y `CONFIG` del canal |
+| `2026-12-01-d02-edita-tu-primer-texto.md` | D02: editar a mano el primer texto visible |
+
 ## Ciclo
 
 ```bash

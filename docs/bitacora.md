@@ -336,3 +336,65 @@ demás documentos), sino **qué se decidió, qué falló y por qué**.
   separados, preparación, instalación de CachyOS, Hyprland → DMS, montaje del
   backup y restauración ordenada) para seguir durante el formateo de `sda`.
 
+## 2026-11-23 — Formateo de `sda` y migración (C02)
+
+- Se formateó el SSD del sistema y se instaló CachyOS. **Hyprland primero,
+  DankMaterialShell después**; Plasma se mantiene instalado como plan B.
+- La configuración del escritorio se rehízo desde cero. El backup contiene
+  `configs/dot-config`, pero no se restauró: es una decisión, no un olvido.
+- El repo se **clonó desde GitHub**, no se copió `configs/repo/` encima del
+  clon.
+- Las VMs `Metin2-Client` y `win10` desaparecieron con el formateo. `m2-server`
+  y `metin2-vm` se restauraron desde el backup.
+- La restauración de datos se alargó durante la semana por falta de tiempo; no
+  se dio por cerrada hasta la auditoría del 29.
+
+## 2026-11-29 — Auditoría post-migración
+
+- Host: CachyOS `7.3.6-3-cachyos`, `virbr-lab` arriba, `m2-server` en
+  `red-lab`, jaulas `metin2lab` y `m2xephyr` activas.
+- Servidor: FreeBSD 13.5 i386, `10.10.10.10/24`, puertos `11000`, `13000` y
+  `15000`; MariaDB solo en loopback.
+- Cliente: conectado a `10.10.10.10:13002`, sin Internet, sin DNS, sin home
+  real, sin bus de sesión, sin audio; Xephyr sin rutas.
+- Partida validada a **1280x720** con **40/45 FPS** estables. Cerrar la
+  terminal del cliente no tumba la VM FreeBSD; el cliente se relanza bien.
+- **Falso positivo en el check de bus**: `pgrep -f` encontraba el envoltorio
+  `sudo/ip` (PID 92080), no el cliente real (92155), e imprimía `PELIGRO`.
+  Corregido en `49a8552` con `pgrep -x 'metin2client.ex'`. La salida original
+  se publica como lección en
+  `salidas/2026-11-29-post-migracion-cliente.txt`.
+- Publicadas las auditorías saneadas:
+  `salidas/2026-11-29-post-migracion-host.txt` y
+  `salidas/2026-11-29-post-migracion-cliente.txt`, con las MAC de QEMU
+  redactadas.
+
+## 2026-12-01 — Copia dorada recreada y red histórica retirada
+
+- `btrfs subvolume list /home | grep metin2` no devolvía nada y
+  `metin2lab-golden` era un directorio normal: `rsync` no recrea un snapshot.
+  Se apartó la golden restaurada como
+  `metin2lab-golden.dir-2026-12-01` y se ejecutó `80-snapshot.sh`.
+- Resultado: `metin2lab` es el subvolumen 265 y `metin2lab-golden` el 266,
+  read-only. El laboratorio anterior queda en `metin2lab.pre-subvol`. No se
+  borra nada hasta comprobar que la copia dorada restaura bien.
+- Retirada la red libvirt histórica `metin2lab` (`virbr1`, `10.10.0.0/24`),
+  la de la vieja VM Windows:
+  `net-autostart --disable`, `net-destroy`, `net-undefine`. El XML se conserva
+  en `docs/08-redes-libvirt.md`; el netns `metin2lab` no se toca.
+- `15-xephyr.sh` pasa a **1280x720 por defecto** (40/45 FPS medidos). Para
+  1080p sigue estando `GEOM=1920x1080`.
+- **Lección de `virsh`**: sin `sudo`, `virsh net-list --all` conecta con
+  `qemu:///session` y sale vacío aunque las redes del sistema estén activas.
+  Usar `sudo virsh -c qemu:///system ...`.
+- Documentación reorganizada: índice `docs/README.md`, línea de tiempo,
+  `docs/07-restauracion.md` (referencia) y
+  `pasos/2026-11-23-c02-migracion.md` (registro as-built). El `07` original
+  queda como stub histórico.
+- **Verificación de cierre (20:15)**: las tres copias pesan 19 G, el
+  `metin2client.exe` existe en `metin2lab` y en la golden, y
+  `btrfs property get ... ro` devuelve `ro=true`. `default` y `red-lab` están
+  activas; `m2-server` está apagado y `virbr-lab` queda `DOWN` con
+  `10.10.10.1/24` (normal sin VM conectada). La red histórica ya no aparece.
+  Salida en `salidas/2026-12-01-verificacion-golden-red.txt`.
+

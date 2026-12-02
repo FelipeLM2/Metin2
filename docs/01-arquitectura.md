@@ -1,5 +1,7 @@
 # Arquitectura del servidor
 
+> **Estado:** vigente · **Última verificación:** 2026-11-29
+
 ## Procesos
 
 El serverfile no es un solo programa: son varios procesos que se hablan por TCP.

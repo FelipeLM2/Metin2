@@ -6,11 +6,30 @@ usuario; el agente solo lee.
 ## Convención
 
 ```
-YYYY-MM-DD-bNN-tema.txt
+YYYY-MM-DD-<hito>-tema.txt
 ```
 
-Mismo nombre que el paso que las generó (`pasos/2026-11-07-b01-recon-eterpack.md`
-→ `salidas/2026-11-07-b01-recon-eterpack.txt`).
+- `<hito>` = fase o bloque: `b01`…`b07`, `c01`, `c01b`, `c01bis`, `c02`…
+- `bNN` fue la convención de la Fase B; los volcados nuevos usan el hito real.
+- Mismo nombre que el paso que las generó
+  (`pasos/2026-11-07-b01-recon-eterpack.md` →
+  `salidas/2026-11-07-b01-recon-eterpack.txt`).
+
+## Cierre de la migración
+
+- `2026-12-01-btrfs-snapshot.txt`: conversión de `metin2lab` en subvolumen y
+  creación de `metin2lab-golden` read-only (subvolúmenes 265/266).
+- `2026-12-01-verificacion-golden-red.txt`: las tres copias pesan 19 G, el
+  cliente existe en `metin2lab` y en la golden, `ro=true`, y las redes
+  `default`/`red-lab` están activas con `m2-server` apagado.
+
+## Auditorías post-migración
+
+- `2026-11-29-post-migracion-host.txt`: host CachyOS + FreeBSD, con el
+  servidor y ambas VMs en marcha. MACs de QEMU redactadas.
+- `2026-11-29-post-migracion-cliente.txt`: aislamiento del cliente Wine y
+  del usuario `metin2`. Incluye el **falso positivo** del bus del sistema
+  (PID 92080) que se corrigió en `49a8552`; se conserva como lección.
 
 ## Reglas
 

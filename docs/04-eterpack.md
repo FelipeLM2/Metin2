@@ -1,5 +1,7 @@
 # EterPack: cómo está hecho `root.eix` / `root.epk`
 
+> **Estado:** vigente · **Última verificación:** 2026-11-08
+
 Documento de estudio. Todo lo que hay aquí sale de
 `ClientVS22/source/EterPack` (volcado en
 `salidas/2026-11-07-b02-fuente-eterpack.txt`), no de suposiciones.

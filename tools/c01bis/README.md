@@ -25,7 +25,7 @@ Scripts, en este orden, desde `~/metin2-docs`:
 |---|---|---|
 | `10-usuario.sh` | Crea `metin2`, mueve `~/metin2lab` a su home y protege el real | no |
 | `14-xephyr-warp.sh` | Compila e instala `~/.local/bin/Xephyr` con el warp real (arregla la cámara) | sí (tarball oficial) |
-| `15-xephyr.sh` | Crea `m2xephyr` y arranca Xephyr `:7` en ventana (1080p) dentro de él | no |
+| `15-xephyr.sh` | Crea `m2xephyr` y arranca Xephyr `:7` en ventana (1280x720 por defecto; `GEOM=1920x1080` para 1080p) dentro de él | no |
 | `16-xephyr-stop.sh` | Cierra solo el Xephyr `:7` (salida de emergencia; no toca jaulas) | no |
 | `19-sin-bus.sh` | Helper: enmascara `/run/dbus/system_bus_socket` y baja a `metin2` (lo llaman 15 y 30) | no |
 | `../c01/20-netns-up.sh` | Crea la jaula de red del juego (reutilizado) | no |

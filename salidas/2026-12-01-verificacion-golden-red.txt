@@ -1,0 +1,46 @@
+# Verificacion de la copia dorada y de las redes
+# Fecha: 2026-12-01 20:15 -05
+# Contexto: tras recrear metin2lab como subvolumen y crear metin2lab-golden.
+# Se quitan del original los avisos de contrasena fallida y el prompt de sudo.
+
+$ sudo du -sh /home/metin2/metin2lab \
+              /home/metin2/metin2lab-golden \
+              /home/metin2/metin2lab.pre-subvol
+19G     /home/metin2/metin2lab
+19G     /home/metin2/metin2lab-golden
+19G     /home/metin2/metin2lab.pre-subvol
+
+$ sudo find /home/metin2/metin2lab -name metin2client.exe
+/home/metin2/metin2lab/wine/prefix/drive_c/Games/Metin2/metin2client.exe
+$ sudo find /home/metin2/metin2lab-golden -name metin2client.exe
+/home/metin2/metin2lab-golden/wine/prefix/drive_c/Games/Metin2/metin2client.exe
+
+$ sudo btrfs property get /home/metin2/metin2lab-golden ro
+ro=true
+
+$ sudo virsh -c qemu:///system net-list --all
+ Name      State    Autostart   Persistent
+--------------------------------------------
+ default   active   yes         yes
+ red-lab   active   yes         yes
+
+$ sudo virsh -c qemu:///system list --all
+ Id   Name        State
+---------------------------
+ 1    metin2-vm   running
+ -    m2-server   shut off
+
+$ sudo virsh -c qemu:///system net-info red-lab
+Name:           red-lab
+UUID:           f7bd47fe-e68f-44bf-aac8-a93a8d5c762a
+Active:         yes
+Persistent:     yes
+Autostart:      yes
+Bridge:         virbr-lab
+
+$ ip -br addr show virbr-lab
+virbr-lab        DOWN           10.10.10.1/24
+
+# Nota: virbr-lab esta DOWN porque m2-server esta apagado; el puente existe
+# y tiene 10.10.10.1/24, pero no tiene ningun puerto conectado. Al arrancar
+# m2-server pasa a UP. La red historica metin2lab ya no aparece.

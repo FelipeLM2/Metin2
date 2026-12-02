@@ -1,5 +1,7 @@
 # Compilación
 
+> **Estado:** vigente · **Última verificación:** 2026-11-06
+
 ## Toolchain
 
 | Pieza | Versión |

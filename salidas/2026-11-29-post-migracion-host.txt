@@ -1,0 +1,87 @@
+# Auditoria post-migracion - host CachyOS + FreeBSD
+# Fecha: 2026-11-29 22:59 -05
+# Contexto: primer arranque tras formatear sda (2026-11-23) y migrar los
+# datos del backup externo. m2-server y metin2-vm estaban en marcha.
+# Nota: las MAC se redactan (rango QEMU 52:54:00); las originales del host y
+# de em0 coincidian. Se quitan codigos ANSI de la salida original.
+
+===== HOST CACHYOS =====
+dom 29 nov 2026 22:59:53 -05
+NAME="CachyOS Linux"
+PRETTY_NAME="CachyOS"
+ID=cachyos
+7.3.6-3-cachyos
+-- bridges --
+virbr0           UP             52:54:00:xx:xx:xx <BROADCAST,MULTICAST,UP,LOWER_UP>
+virbr1           DOWN           52:54:00:xx:xx:xx <NO-CARRIER,BROADCAST,MULTICAST,UP>
+virbr-lab        UP             52:54:00:xx:xx:xx <BROADCAST,MULTICAST,UP,LOWER_UP>
+-- redes libvirt --
+ Name        State    Autostart   Persistent
+----------------------------------------------
+ default     active   yes         yes
+ metin2lab   active   yes         yes
+ red-lab     active   yes         yes
+
+-- VMs --
+ Id   Name        State
+---------------------------
+ 2    metin2-vm   running
+ 3    m2-server   running
+
+-- interfaz de m2-server --
+ Interface   Type      Source    Model   MAC
+------------------------------------------------------------
+ vnet1       network   red-lab   e1000   52:54:00:xx:xx:xx
+
+-- netns --
+m2xephyr
+metin2lab (id: 0)
+-- rutas de la jaula --
+10.10.10.10 dev veth-m2 scope link
+-- direcciones de la jaula --
+lo               UNKNOWN        127.0.0.1/8
+veth-m2@if7      UP             10.10.10.20/32
+-- resolv.conf / nsswitch en la jaula --
+hosts:      files
+-- backup montado --
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2       464G  256G  209G  56% /
+/dev/sda2       464G  256G  209G  56% /
+-- repo --
+## main...origin/main
+d790fd6 C02: script de backup completo en SSD cifrado (incluye Xephyr)
+-- usuario metin2 --
+uid=1001(metin2) gid=1001(metin2) groups=1001(metin2),987(render),983(video)
+"/home/metin2/metin2lab": Permission denied (os error 13)
+"/home/metin2/metin2lab-golden": Permission denied (os error 13)
+-- Xephyr --
+/usr/bin/Xephyr
+(sin Xephyr parcheado; esperado)
+-- /etc/netns --
+/etc/netns/metin2lab:
+-rw-r--r-- 312 root 29 nov 22:39 nsswitch.conf
+-rw-r--r--   0 root 29 nov 22:39 resolv.conf
+
+/etc/netns/m2xephyr:
+-rw-r--r-- 312 root 29 nov 22:40 nsswitch.conf
+-rw-r--r--   0 root 29 nov 22:40 resolv.conf
+===== FREEBSD =====
+metin2.code
+FreeBSD metin2.code 13.5-RELEASE FreeBSD 13.5-RELEASE releng/13.5-n259162-882b9f3f2218 GENERIC i386
+em0 lo0
+em0: flags=8863<UP,BROADCAST,RUNNING,SIMPLEX,MULTICAST> metric 0 mtu 1500
+	options=48525bb<RXCSUM,TXCSUM,VLAN_MTU,VLAN_HWTAGGING,JUMBO_MTU,VLAN_HWCSUM,TSO4,LRO,WOL_MAGIC,VLAN_HWFILTER,VLAN_HWTSO,NOMAP>
+	ether 52:54:00:xx:xx:xx
+	inet 10.10.10.10 netmask 0xffffff00 broadcast 10.10.10.255
+	media: Ethernet autoselect (1000baseT <full-duplex>)
+root     game       914   12 tcp4   10.10.10.10:13000     *:*
+root     game       899   12 tcp4   10.10.10.10:11000     *:*
+root     db         894   19 tcp4   127.0.0.1:15000       *:*
+mysql 726   0.0  0.1   5632   2360  -  Is   04:46    0:00.01 /bin/sh /usr/local/bin/mariadbd-safe --defaults-extra-file=/usr/local/etc/mysql/my.cnf --user=mysql --datadir=/var/db/mysql --pid-file=/var/run/mysql/mysqld.pid
+mysql 859   0.0  1.7 525164  70916  -  I    04:46    0:01.25 /usr/local/libexec/mariadbd --defaults-extra-file=/usr/local/etc/mysql/my.cnf --basedir=/usr/local --datadir=/var/db/mysql --plugin-dir=/usr/local/lib/mysql/plugin --log-error=/var/log/mysql/mysqld.err --pid-file=/var/run/mysql/mysqld.pid --socket=/var/run/mysql/mysql.sock --port=3306
+root  953   0.0  0.1   5944   2840  -  Ss   05:00    0:00.02 csh -c {\necho "===== FREEBSD ====="\nhostname\nuname -a\nifconfig -l\nifconfig em0 | head -5\nsockstat -4 -l | grep -E ":11000|:13000|:15000" || echo "(sin puertos visibles)"\nps aux | grep -E "mysqld|mariadb" | head -5\ndf -h /\nls -ld /usr/metin2 /usr/metin2/server\n} 2>&1
+root  964   0.0  0.0   4580   1960  -  S    05:00    0:00.00 grep -E mysqld|mariadb
+Filesystem      Size    Used   Avail Capacity  Mounted on
+/dev/ada0s1a     46G    7.4G     34G    18%    /
+drwxr-xr-x   4 root  wheel  512 Jul 17  2021 /usr/metin2
+drwxr-xr-x  10 root  wheel  512 Dec 19  2022 /usr/metin2/server

@@ -1,0 +1,93 @@
+# Aislamiento del cliente Wine y del usuario metin2 - 2026-11-29
+# Ejecutado con el cliente y Xephyr abiertos, tras la migracion.
+#
+# IMPORTANTE: esta salida es ANTERIOR al fix 49a8552. La linea
+# "PELIGRO: metin2client.exe (PID 92080) ve el bus" es un FALSO POSITIVO:
+# 92080 era el envoltorio sudo/ip, no el cliente. El cliente real era
+# 92155. Tras 49a8552 (identificar por comm), la comprobacion dio OK para
+# el cliente y para Xephyr. Se conserva como leccion de por que `pgrep -f`
+# engana.
+
+bash tools/c01/35-check-isolation.sh
+
+== rutas (no debe haber 'default') ==
+10.10.10.10 dev veth-m2 scope link
+
+== direcciones ==
+lo               UNKNOWN        127.0.0.1/8
+veth-m2@if7      UP             10.10.10.20/32
+
+== conexiones del cliente (solo deberia aparecer 10.10.10.10) ==
+State         Recv-Q     Send-Q         Local Address:Port          Peer Address:Port      Process
+ESTAB         0          0                10.10.10.20:41350          10.10.10.10:13002      users:(("metin2client.ex",pid=92155,fd=143),("wineserver",pid=92091,fd=1168))
+TIME-WAIT     0          0                10.10.10.20:33396          10.10.10.10:11000
+TIME-WAIT     0          0                10.10.10.20:45324          10.10.10.10:13000
+TIME-WAIT     0          0                10.10.10.20:45332          10.10.10.10:13000
+TIME-WAIT     0          0                10.10.10.20:51408          10.10.10.10:13000
+
+== procesos dentro de la jaula (deberia estar wine/metin2client) ==
+  92084 sudo            sudo -u metin2 -- env -u XAUTHORITY -u DBUS_SESSION_BUS_ADDRESS -u
+  92088 sudo            sudo -u metin2 -- env -u XAUTHORITY -u DBUS_SESSION_BUS_ADDRESS -u
+  92089 start.exe       start.exe /exec
+  92091 wineserver      /usr/lib/wine/../../bin/wineserver
+  92097 services.exe    C:\windows\system32\services.exe
+  92100 winedevice.exe  C:\windows\system32\winedevice.exe
+  92109 plugplay.exe    C:\windows\system32\plugplay.exe
+  92112 explorer.exe    C:\windows\system32\explorer.exe /desktop
+  92118 svchost.exe     C:\windows\system32\svchost.exe -k LocalServiceNetworkRestricted
+  92124 winedevice.exe  C:\windows\system32\winedevice.exe
+  92153 conhost.exe     C:\windows\system32\conhost.exe --unix --width 0 --height 0 --serve
+  92155 metin2client.ex C:\Games\Metin2\metin2client.exe
+  92162 rpcss.exe       C:\windows\system32\rpcss.exe
+
+== intento a Internet (debe fallar) ==
+OK: sin salida a Internet
+
+== DNS (debe fallar) ==
+-- resolv.conf en la jaula:
+(vacio)
+-- hosts en nsswitch:
+hosts:      files
+OK: sin DNS
+
+bash tools/c01bis/35-check-usuario.sh
+
+== identidad y sudo ==
+uid=1001(metin2) gid=1001(metin2) groups=1001(metin2),987(render),983(video)
+User metin2 is not allowed to run sudo on deadivine.
+
+== home del usuario real ==
+drwx--x--- deadivine /home/deadivine
+-- intento de leer /home/deadivine (debe fallar):
+OK: sin acceso a /home/deadivine
+
+== laboratorio ==
+drwx------ metin2 /home/metin2
+drwxr-xr-x metin2 /home/metin2/metin2lab/wine/prefix
+
+== Xephyr en su propia jaula (m2xephyr, solo lo) ==
+-- interfaces:
+lo               UNKNOWN        127.0.0.1/8
+-- rutas (debe estar vacio):
+OK: m2xephyr sin rutas
+OK: m2xephyr sin DNS
+OK: m2xephyr solo tiene lo
+-- procesos dentro (deberia estar Xephyr):
+    PID USER     COMMAND
+  87536 root     sudo
+  87540 root     sudo
+  87541 deadivi+ Xephyr
+OK: Xephyr corre dentro de m2xephyr
+OK: el Xephyr de :7 esta en m2xephyr
+
+== bus de sesion del usuario (debe estar fuera de alcance) ==
+OK: sin acceso al bus de sesion
+
+== bus del sistema (debe estar fuera de alcance) ==
+PELIGRO: metin2client.exe (PID 92080) ve el bus del sistema.
+  Pudo lanzarse con SIN_BUS=1 o con una version vieja de 15/30.
+  srw-rw-rw- 1 root root 0 nov 29 15:38 /run/dbus/system_bus_socket
+OK: Xephyr (PID 87541) no ve el bus del sistema (mount ns)
+
+== audio del usuario (debe estar fuera de alcance) ==
+OK: sin audio (el juego va en silencio a proposito)

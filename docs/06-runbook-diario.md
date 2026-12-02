@@ -1,8 +1,11 @@
 # Runbook diario
 
+> **Estado:** vigente · **Última verificación:** 2026-12-01
+
 Procedimiento corto para **jugar y cerrar sin dejar nada abierto**. Los
-detalles de por qué existe cada pieza están en `docs/02-entorno.md` y
-`docs/05-seguridad.md`; esto es solo la lista de comandos.
+detalles de por qué existe cada pieza están en `docs/02-entorno.md`,
+`docs/05-seguridad.md` y `docs/08-redes-libvirt.md`; esto es solo la lista de
+comandos.
 
 Hay **dos jaulas** y no son lo mismo:
 
@@ -28,6 +31,10 @@ sudo virsh -c qemu:///system start m2-server     # o desde virt-manager
 ssh root@10.10.10.10 hostname                    # debe responder sin pedir nada raro
 ssh root@10.10.10.10
 ```
+
+> `virsh` **sin `sudo`** conecta con la sesión del usuario (`qemu:///session`),
+> que no tiene las redes del sistema. Si `virsh net-list --all` sale vacío,
+> repite con `sudo virsh -c qemu:///system net-list --all`.
 
 Dentro de la FreeBSD:
 
@@ -88,13 +95,14 @@ OK: Xephyr (NNNN) no ve el bus del sistema (mount ns)
   Xephyr que sigue vivo lo arrancó una). Ciérralo con `16-xephyr-stop.sh` y
   vuelve a lanzar `15`.
 - Si el montaje no funciona, `15` para en vez de arrancar sin él.
-- Por defecto va **en ventana** y no captura el teclado ni el ratón: `Alt+Tab`
-  funciona.
-- Si la cámara del juego da saltos, prueba la captura de ratón:
+- Por defecto va **en ventana 1280x720** y no captura el teclado ni el ratón:
+  `Alt+Tab` funciona. Para 1080p: `GEOM=1920x1080 bash tools/c01bis/15-xephyr.sh`.
+- Si la cámara del juego da saltos, `HOST_GRAB=1` captura el ratón, pero
+  **se probó el 2026-11-11 y no lo arregló**. La cámara sigue aparcada.
 
 ```bash
 bash tools/c01bis/16-xephyr-stop.sh
-HOST_GRAB=1 bash tools/c01bis/15-xephyr.sh
+HOST_GRAB=1 bash tools/c01bis/15-xephyr.sh   # solo como prueba, no como solución
 ```
 
 - Para pantalla completa (opcional): `FULLSCREEN=1 bash tools/c01bis/15-xephyr.sh`.
@@ -140,7 +148,12 @@ bash tools/c01/90-netns-down.sh 2>&1 | tee salidas/dia-cierre.txt
 ```
 
 Eso cierra Xephyr `:7`, el `wineserver` del cliente y **borra las dos jaulas**.
-Es el cierre recomendado: la próxima sesión empieza limpia.
+Es el cierre recomendado: la próxima sesión empieza limpia. Debe quedar:
+
+```bash
+ip netns list          # vacío
+pgrep -x Xephyr || echo "sin Xephyr"
+```
 
 ```bash
 # Solo si quieres cerrar Xephyr pero seguir usando las jaulas:
@@ -177,19 +190,27 @@ No se repiten en el día a día:
 | Script | Qué dejó hecho |
 |---|---|
 | `tools/c01bis/10-usuario.sh` | usuario `metin2`, laboratorio movido a su home, tu home en `700` |
-| `tools/c01bis/80-snapshot.sh` | `metin2lab` como subvolumen y `metin2lab-golden` read-only |
+| `tools/c01bis/80-snapshot.sh` | `metin2lab` como subvolumen y `metin2lab-golden` read-only; **recreado el 2026-12-01** (subvolúmenes 265/266) |
 
 Si el prefijo se rompe: `bash tools/c01bis/85-reset.sh` (aparta el roto y
 restaura desde la copia dorada; no borra nada). **No borres `metin2lab-golden`**
-ni `metin2lab.pre-subvol` hasta comprobar que la copia dorada arranca bien.
+ni `metin2lab.pre-subvol` ni `metin2lab-golden.dir-2026-12-01` hasta comprobar
+que la copia dorada arranca bien. Para verificar:
+
+```bash
+sudo btrfs subvolume list /home | grep metin2
+sudo btrfs property get /home/metin2/metin2lab-golden ro   # debe decir ro=true
+```
 
 ---
 
 ## Render, FPS y ratón (estado conocido)
 
-Medido en C01-bis (2026-11-11): el HUD marca **~25 FPS** dentro de Xephyr,
-frente a **50/60** del mismo cliente en `:0` (C01b). La GPU no es el límite:
-`nvidia-smi` muestra el `metin2client.exe` en la GTX 1650 con ~210 MiB.
+Medido en C01-bis (2026-11-11) a 1080p: el HUD marca **~25 FPS** dentro de
+Xephyr, frente a **50/60** del mismo cliente en `:0` (C01b). En la migración
+(2026-11-29), a **1280x720**, se midieron **40/45 FPS estables**. La GPU no es
+el límite: `nvidia-smi` muestra el `metin2client.exe` en la GTX 1650 con
+~210 MiB.
 
 Lo que dice el log del cliente:
 
@@ -212,9 +233,10 @@ Ideas para probar, **una cada vez** y apuntando el resultado:
 
 1. `FULLSCREEN=1 bash tools/c01bis/15-xephyr.sh` (puede ahorrar alguna
    composición; la salida segura ya existe).
-2. `GEOM=1280x720 bash tools/c01bis/15-xephyr.sh` (menos píxeles por copia;
-   es la prueba con más probabilidad de acercarse a 60).
-3. `HOST_GRAB=1` para el ratón.
+2. `GEOM=1920x1080 bash tools/c01bis/15-xephyr.sh` si quieres volver a 1080p.
+   El default ya es **1280x720** (40/45 FPS estables).
+3. `HOST_GRAB=1`: probado el 2026-11-11; **no arregló la cámara**. Se deja
+   como opt-in, no como solución.
 4. Durante la partida: `top` (¿cuánto come `Xephyr`/`Xwayland`/`kwin_wayland`?)
    y `nvidia-smi` (¿la GPU está al 100% o al 35%?).
 5. Si no necesitas al agente mientras juegas, apaga su VM Windows: son 2 vCPU
@@ -222,9 +244,10 @@ Ideas para probar, **una cada vez** y apuntando el resultado:
 
 > **Cámara: aparcada.** El primer intento (`14-xephyr-warp.sh`) no arregló el
 > arrastre con el botón derecho y no está confirmado que el parche compilara.
-> No se dedica más tiempo por ahora; se retomará pidiendo la salida completa del
-> build. Mientras tanto, la cámara sigue como en C01-bis y el `AVISO` de
-> `14` en `15` (**`Camara: si da saltos...`**) es esperado si no existe
+> `HOST_GRAB=1` tampoco lo arregló (probado el 2026-11-11). No se dedica más
+> tiempo por ahora; se retomará pidiendo la salida completa del build. Mientras
+> tanto, la cámara sigue como en C01-bis y el `AVISO` de `14` en `15`
+> (**`Camara: si da saltos...`**) es esperado si no existe
 > `~/.local/bin/Xephyr`.
 
 ---

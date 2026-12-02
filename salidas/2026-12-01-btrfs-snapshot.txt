@@ -1,0 +1,43 @@
+# Conversion de metin2lab en subvolumen btrfs y creacion de la copia dorada
+# Fecha: 2026-12-01 19:59 -05
+# Contexto: tras la migracion del 2026-11-23, metin2lab y metin2lab-golden
+# habian quedado como directorios normales (rsync no recrea snapshots).
+# La golden restaurada se aparto antes como metin2lab-golden.dir-2026-12-01.
+
+== filesystem de /home/metin2/metin2lab: btrfs ==
+== cerrando el wineserver del cliente ==
+
+== convirtiendo /home/metin2/metin2lab en subvolumen ==
+Create subvolume '/home/metin2/metin2lab'
+copia antigua conservada en /home/metin2/metin2lab.pre-subvol (borrala cuando compruebes que todo va)
+== creando copia dorada read-only ==
+Create readonly snapshot of '/home/metin2/metin2lab' in '/home/metin2/metin2lab-golden'
+
+== resultado ==
+@home/metin2/metin2lab
+        Name:                   metin2lab
+        UUID:                   24c14e99-4660-d245-9fee-961c9f24a804
+        Parent UUID:            -
+        Received UUID:          -
+        Creation time:          2026-12-01 19:59:34 -0500
+        Subvolume ID:           265
+        Generation:             7418
+        Gen at creation:        7418
+        Parent ID:              257
+        Top level ID:           257
+        Flags:                  -
+
+@home/metin2/metin2lab-golden
+        Name:                   metin2lab-golden
+        UUID:                   d184ff71-d970-b74b-a7c7-da690144be76
+        Parent UUID:            24c14e99-4660-d245-9fee-961c9f24a804
+        Received UUID:          -
+        Creation time:          2026-12-01 19:59:35 -0500
+        Subvolume ID:           266
+        Generation:             7418
+        Gen at creation:        7418
+        Parent ID:              257
+        Top level ID:           257
+        Flags:                  readonly
+
+OK. Para volver a esta copia si algo se rompe: bash tools/c01bis/85-reset.sh

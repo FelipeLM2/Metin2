@@ -1,5 +1,7 @@
 # Modelo de seguridad y confianza
 
+> **Estado:** vigente · **Última verificación:** 2026-12-01
+
 ## La pregunta
 
 ¿Se puede saber con certeza que el cliente y el servidor no tienen malware?
@@ -156,6 +158,11 @@ conocida-buena**, no una partida guardada.
 - `tools/c01bis/80-snapshot.sh` convierte `/home/metin2/metin2lab` en
   subvolumen btrfs (si no lo es) y crea `metin2lab-golden` en modo read-only.
   La conversión conserva la copia anterior en `metin2lab.pre-subvol`.
+- **Lección de la migración (2026-12-01):** `rsync` copia archivos, no la
+  propiedad de subvolumen. Tras restaurar el backup, `metin2lab` y
+  `metin2lab-golden` eran directorios normales; hubo que apartar la golden
+  restaurada (`metin2lab-golden.dir-2026-12-01`) y volver a ejecutar `80`.
+  Ahora son los subvolúmenes 265 (laboratorio) y 266 (golden, read-only).
 - `tools/c01bis/85-reset.sh` aparta el laboratorio actual en
   `metin2lab.roto-<fecha>` y crea uno nuevo desde `metin2lab-golden`. No borra
   nada de forma silenciosa.

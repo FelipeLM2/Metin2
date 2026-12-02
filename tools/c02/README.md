@@ -85,6 +85,14 @@ No borres los originales hasta haber restaurado y verificado.
 
 Nada de esto se ejecuta automáticamente: el script solo copia y verifica.
 
+**Lección (2026-12-01):** `MANIFEST.sha256` solo hashea archivos menores de
+10 MB. Los qcow2 y el cliente de 19 G se verifican con `qemu-img check`,
+tamaños y prueba de arranque, no byte a byte. Tampoco se conserva la propiedad
+de subvolumen btrfs: hay que recrear `metin2lab`/`metin2lab-golden` con
+`tools/c01bis/80-snapshot.sh` después de restaurar.
+
 Para el paso a paso completo de reinstalación (incluye cómo guardar la frase y
 el header LUKS fuera del SSD, Hyprland → DankMaterialShell y la restauración
-ordenada), ver `docs/07-reinstall-y-restore.md`.
+ordenada), ver `docs/07-restauracion.md`. La red `metin2lab` del backup es
+histórica (la de la vieja VM Windows); no hace falta arrancarla. El registro
+de la migración real está en `pasos/2026-11-23-c02-migracion.md`.

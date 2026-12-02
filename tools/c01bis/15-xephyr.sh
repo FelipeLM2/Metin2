@@ -4,7 +4,7 @@
 # suyo no tiene red. El usuario metin2 no ve el escritorio real, solo este
 # display. El juego se conecta a :7 por el socket Unix de /tmp, que si cruza
 # netns.
-# Uso: bash tools/c01bis/15-xephyr.sh                  # ventana (por defecto)
+# Uso: bash tools/c01bis/15-xephyr.sh                  # ventana 1280x720 (por defecto)
 #      HOST_GRAB=1 bash tools/c01bis/15-xephyr.sh      # ventana + captura raton/teclado
 #      FULLSCREEN=1 bash tools/c01bis/15-xephyr.sh     # pantalla completa opcional
 #      SIN_NETNS=1 bash tools/c01bis/15-xephyr.sh      # solo depuracion
@@ -18,7 +18,9 @@ set -euo pipefail
 
 NS=m2xephyr
 DISP=:7
-GEOM="${GEOM:-1920x1080}"
+# 1280x720 es la resolucion validada en la migracion (40/45 FPS).
+# Para 1080p: GEOM=1920x1080 bash tools/c01bis/15-xephyr.sh
+GEOM="${GEOM:-1280x720}"
 FULLSCREEN="${FULLSCREEN:-0}"
 # Por defecto Xephyr NO captura el raton ni el teclado del host. El juego usa
 # un puntero relativo: si el cursor del host se escapa de la ventana, Xephyr

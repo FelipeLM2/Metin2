@@ -1,0 +1,258 @@
+==== arbol share ====
+/usr/metin2/server/share
+/usr/metin2/server/share/bin
+/usr/metin2/server/share/conf
+/usr/metin2/server/share/data
+/usr/metin2/server/share/data/DTA
+/usr/metin2/server/share/data/dungeon
+/usr/metin2/server/share/data/easterevent
+/usr/metin2/server/share/data/mob_spawn
+/usr/metin2/server/share/data/monster
+/usr/metin2/server/share/data/pc
+/usr/metin2/server/share/data/pc2
+/usr/metin2/server/share/locale
+/usr/metin2/server/share/locale/english
+/usr/metin2/server/share/package
+
+==== locale ====
+/usr/metin2/server/share/locale/english/BlueDragon.lua
+/usr/metin2/server/share/locale/english/blend.txt
+/usr/metin2/server/share/locale/english/charset.txt
+/usr/metin2/server/share/locale/english/common_drop_item.txt
+/usr/metin2/server/share/locale/english/cube.txt
+/usr/metin2/server/share/locale/english/dragon_soul_table.txt
+/usr/metin2/server/share/locale/english/drop_item_group.txt
+/usr/metin2/server/share/locale/english/etc_drop_item.txt
+/usr/metin2/server/share/locale/english/fishing.txt
+/usr/metin2/server/share/locale/english/forkedmapindex.txt
+/usr/metin2/server/share/locale/english/group.txt
+/usr/metin2/server/share/locale/english/group_group.txt
+/usr/metin2/server/share/locale/english/insult.txt
+/usr/metin2/server/share/locale/english/locale_string.txt
+/usr/metin2/server/share/locale/english/locale_string_cz.txt
+/usr/metin2/server/share/locale/english/locale_string_de.txt
+/usr/metin2/server/share/locale/english/locale_string_dk.txt
+/usr/metin2/server/share/locale/english/locale_string_es.txt
+/usr/metin2/server/share/locale/english/locale_string_fr.txt
+/usr/metin2/server/share/locale/english/locale_string_gr.txt
+/usr/metin2/server/share/locale/english/locale_string_hu.txt
+/usr/metin2/server/share/locale/english/locale_string_it.txt
+/usr/metin2/server/share/locale/english/locale_string_nl.txt
+/usr/metin2/server/share/locale/english/locale_string_pl.txt
+/usr/metin2/server/share/locale/english/locale_string_pt.txt
+/usr/metin2/server/share/locale/english/locale_string_ro.txt
+/usr/metin2/server/share/locale/english/locale_string_ru.txt
+/usr/metin2/server/share/locale/english/locale_string_tr.txt
+/usr/metin2/server/share/locale/english/map/find_map.py
+/usr/metin2/server/share/locale/english/map/find_map.sh
+/usr/metin2/server/share/locale/english/map/index
+/usr/metin2/server/share/locale/english/mob_drop_item.txt
+/usr/metin2/server/share/locale/english/mob_drop_item.txt.edited
+/usr/metin2/server/share/locale/english/mob_drop_item_hector.txt
+/usr/metin2/server/share/locale/english/mob_proto.csv
+/usr/metin2/server/share/locale/english/monkey_dungeon.lua
+/usr/metin2/server/share/locale/english/ori_to_new_table.txt
+/usr/metin2/server/share/locale/english/ori_to_new_table.txt_bakcup
+/usr/metin2/server/share/locale/english/oxquiz.lua
+/usr/metin2/server/share/locale/english/oxquiz_germany.lua
+/usr/metin2/server/share/locale/english/quest/GFquestlib.lua
+/usr/metin2/server/share/locale/english/quest/ItemInformer.quest
+/usr/metin2/server/share/locale/english/quest/arena_manager.quest
+/usr/metin2/server/share/locale/english/quest/arne_test1.quest
+/usr/metin2/server/share/locale/english/quest/arne_test2.quest
+/usr/metin2/server/share/locale/english/quest/assassin_shop_box.quest
+/usr/metin2/server/share/locale/english/quest/blacksmith.quest
+/usr/metin2/server/share/locale/english/quest/buy_fishrod.quest
+/usr/metin2/server/share/locale/english/quest/change_empire.quest
+/usr/metin2/server/share/locale/english/quest/change_guild_master.quest
+/usr/metin2/server/share/locale/english/quest/change_name.quest
+/usr/metin2/server/share/locale/english/quest/charge_cash_by_voucher.quest
+/usr/metin2/server/share/locale/english/quest/check_collect_reward.quest
+/usr/metin2/server/share/locale/english/quest/check_trans_ticket.quest
+/usr/metin2/server/share/locale/english/quest/christmas_costume_shop_box.quest
+/usr/metin2/server/share/locale/english/quest/christmas_santa.quest
+/usr/metin2/server/share/locale/english/quest/christmas_tree.quest
+/usr/metin2/server/share/locale/english/quest/collect_herb_lv10.quest
+/usr/metin2/server/share/locale/english/quest/collect_herb_lv15.quest
+/usr/metin2/server/share/locale/english/quest/collect_herb_lv20.quest
+/usr/metin2/server/share/locale/english/quest/collect_herb_lv25.quest
+/usr/metin2/server/share/locale/english/quest/collect_herb_lv4.quest
+/usr/metin2/server/share/locale/english/quest/collect_herb_lv7.quest
+/usr/metin2/server/share/locale/english/quest/collect_quest_lv30.quest
+/usr/metin2/server/share/locale/english/quest/collect_quest_lv40.quest
+/usr/metin2/server/share/locale/english/quest/collect_quest_lv50.quest
+/usr/metin2/server/share/locale/english/quest/collect_quest_lv60.quest
+/usr/metin2/server/share/locale/english/quest/collect_quest_lv70.quest
+/usr/metin2/server/share/locale/english/quest/collect_quest_lv80.quest
+/usr/metin2/server/share/locale/english/quest/collect_quest_lv85.quest
+/usr/metin2/server/share/locale/english/quest/collect_quest_lv90.quest
+/usr/metin2/server/share/locale/english/quest/collect_quest_lv92.quest
+/usr/metin2/server/share/locale/english/quest/collect_quest_lv94.quest
+/usr/metin2/server/share/locale/english/quest/collect_quest_reset.quest
+/usr/metin2/server/share/locale/english/quest/couple_ring.quest
+/usr/metin2/server/share/locale/english/quest/cube.quest
+/usr/metin2/server/share/locale/english/quest/cube_opener_list.quest
+/usr/metin2/server/share/locale/english/quest/devilcatacomb_zone.quest
+/usr/metin2/server/share/locale/english/quest/deviltower_2.quest
+/usr/metin2/server/share/locale/english/quest/deviltower_zone.quest
+/usr/metin2/server/share/locale/english/quest/dragon_lair.quest
+/usr/metin2/server/share/locale/english/quest/dragon_lair_access.quest
+/usr/metin2/server/share/locale/english/quest/dragon_lair_weekly.quest
+/usr/metin2/server/share/locale/english/quest/dragon_soul.quest
+/usr/metin2/server/share/locale/english/quest/dragon_soul_daily_gift.quest
+/usr/metin2/server/share/locale/english/quest/dragon_soul_daily_gift_mgr.quest
+/usr/metin2/server/share/locale/english/quest/dragon_soul_refine.quest
+/usr/metin2/server/share/locale/english/quest/dragon_soul_shop.quest
+/usr/metin2/server/share/locale/english/quest/energy_system.quest
+/usr/metin2/server/share/locale/english/quest/entry_event_map.quest
+/usr/metin2/server/share/locale/english/quest/event_easter.quest
+/usr/metin2/server/share/locale/english/quest/event_easter_2012.quest
+/usr/metin2/server/share/locale/english/quest/event_easter_2013.quest
+/usr/metin2/server/share/locale/english/quest/event_flame_dungeon_open.quest
+/usr/metin2/server/share/locale/english/quest/event_halloween_hair.quest
+/usr/metin2/server/share/locale/english/quest/event_mob_invasion.quest
+/usr/metin2/server/share/locale/english/quest/event_mystery_box.quest
+/usr/metin2/server/share/locale/english/quest/event_ramadan.quest
+/usr/metin2/server/share/locale/english/quest/extractKeys.sh
+/usr/metin2/server/share/locale/english/quest/find_brother_article.quest
+/usr/metin2/server/share/locale/english/quest/find_senior_soldier.quest
+/usr/metin2/server/share/locale/english/quest/find_squareguard.quest
+/usr/metin2/server/share/locale/english/quest/fisher.quest
+/usr/metin2/server/share/locale/english/quest/flame_dungeon.quest
+/usr/metin2/server/share/locale/english/quest/forked_road.quest
+/usr/metin2/server/share/locale/english/quest/fortune_telling.quest
+/usr/metin2/server/share/locale/english/quest/game_option.quest
+/usr/metin2/server/share/locale/english/quest/ghost_story.quest
+/usr/metin2/server/share/locale/english/quest/give_basic_weapon.quest
+/usr/metin2/server/share/locale/english/quest/give_basic_weapon_new.quest
+/usr/metin2/server/share/locale/english/quest/goldbar.quest
+/usr/metin2/server/share/locale/english/quest/goto_empire_castle.quest
+/usr/metin2/server/share/locale/english/quest/guild_building.quest
+/usr/metin2/server/share/locale/english/quest/guild_building_alter_of_power.quest
+/usr/metin2/server/share/locale/english/quest/guild_building_melt.quest
+/usr/metin2/server/share/locale/english/quest/guild_building_npc.quest
+/usr/metin2/server/share/locale/english/quest/guild_create.quest
+/usr/metin2/server/share/locale/english/quest/guild_manage.quest
+/usr/metin2/server/share/locale/english/quest/guild_ranking.quest
+/usr/metin2/server/share/locale/english/quest/guild_war_bet.quest
+/usr/metin2/server/share/locale/english/quest/guild_war_join.quest
+/usr/metin2/server/share/locale/english/quest/guild_war_observer.quest
+/usr/metin2/server/share/locale/english/quest/hair.quest
+/usr/metin2/server/share/locale/english/quest/hair_shop.quest
+/usr/metin2/server/share/locale/english/quest/harvest_festival.quest
+/usr/metin2/server/share/locale/english/quest/harvest_festival.quest.1
+/usr/metin2/server/share/locale/english/quest/harvest_festival.quest.2
+/usr/metin2/server/share/locale/english/quest/heavens_cave_escape.quest
+/usr/metin2/server/share/locale/english/quest/heavens_cave_keyquest.quest
+/usr/metin2/server/share/locale/english/quest/horse_exchange_ticket.quest
+/usr/metin2/server/share/locale/english/quest/horse_guard.quest
+/usr/metin2/server/share/locale/english/quest/horse_levelup.quest
+/usr/metin2/server/share/locale/english/quest/horse_menu.quest
+/usr/metin2/server/share/locale/english/quest/horse_revive.quest
+/usr/metin2/server/share/locale/english/quest/horse_ride.quest
+/usr/metin2/server/share/locale/english/quest/horse_summon.quest
+/usr/metin2/server/share/locale/english/quest/horse_upgrade.quest
+/usr/metin2/server/share/locale/english/quest/horse_upgrade2.quest
+/usr/metin2/server/share/locale/english/quest/ingame_message.quest
+/usr/metin2/server/share/locale/english/quest/is_yang.quest
+/usr/metin2/server/share/locale/english/quest/item_change_sex.quest
+/usr/metin2/server/share/locale/english/quest/item_delete.quest
+/usr/metin2/server/share/locale/english/quest/item_mall.quest
+/usr/metin2/server/share/locale/english/quest/knut_shop_box.quest
+/usr/metin2/server/share/locale/english/quest/levelup.quest
+/usr/metin2/server/share/locale/english/quest/locale.lua
+/usr/metin2/server/share/locale/english/quest/locale_list
+/usr/metin2/server/share/locale/english/quest/main_quest_flame_lv100.quest
+/usr/metin2/server/share/locale/english/quest/main_quest_flame_lv101.quest
+/usr/metin2/server/share/locale/english/quest/main_quest_flame_lv102.quest
+/usr/metin2/server/share/locale/english/quest/main_quest_flame_lv103.quest
+/usr/metin2/server/share/locale/english/quest/main_quest_flame_lv104.quest
+/usr/metin2/server/share/locale/english/quest/main_quest_flame_lv105.quest
+/usr/metin2/server/share/locale/english/quest/main_quest_flame_lv99.quest
+/usr/metin2/server/share/locale/english/quest/main_quest_lv1.quest
+/usr/metin2/server/share/locale/english/quest/main_quest_lv10.quest
+/usr/metin2/server/share/locale/english/quest/main_quest_lv12.quest
+/usr/metin2/server/share/locale/english/quest/main_quest_lv14.quest
+/usr/metin2/server/share/locale/english/quest/main_quest_lv15.quest
+/usr/metin2/server/share/locale/english/quest/main_quest_lv16.quest
+
+==== conf ====
+total 3960
+drwxr-xr-x  2 root  wheel     1024 Nov  6  2021 .
+drwxr-xr-x  7 root  wheel      512 Jul 17  2021 ..
+-rwxr-xr-x  1 root  wheel      968 Jul 19  2021 CMD
+-rwxr-xr-x  1 root  wheel   131979 Jul 19  2021 item_names.txt
+-rwxr-xr-x  1 root  wheel   137043 Jul 22  2021 item_names_cz.txt
+-rwxr-xr-x  1 root  wheel   137087 Jul 19  2021 item_names_de.txt
+-rwxr-xr-x  1 root  wheel   132983 Jul 22  2021 item_names_dk.txt
+-rwxr-xr-x  1 root  wheel   142569 Jul 22  2021 item_names_es.txt
+-rwxr-xr-x  1 root  wheel   144570 Nov  1  2021 item_names_fr.txt
+-rwxr-xr-x  1 root  wheel   142402 Jul 22  2021 item_names_gr.txt
+-rwxr-xr-x  1 root  wheel   129773 Jul 19  2021 item_names_hu.txt
+-rwxr-xr-x  1 root  wheel   147734 Jul 22  2021 item_names_it.txt
+-rwxr-xr-x  1 root  wheel   135282 Jul 22  2021 item_names_nl.txt
+-rwxr-xr-x  1 root  wheel   141199 Jul 22  2021 item_names_pl.txt
+-rwxr-xr-x  1 root  wheel   139579 Jul 22  2021 item_names_pt.txt
+-rwxr-xr-x  1 root  wheel   138911 Jul 22  2021 item_names_ro.txt
+-rwxr-xr-x  1 root  wheel   139002 Jul 22  2021 item_names_ru.txt
+-rwxr-xr-x  1 root  wheel   134684 Jul 22  2021 item_names_tr.txt
+-rwxr-xr-x  1 root  wheel  1163990 Dec 28  2021 item_proto.txt
+-rwxr-xr-x  1 root  wheel    25997 Jul 19  2021 mob_names.txt
+-rwxr-xr-x  1 root  wheel    25891 Jul 22  2021 mob_names_cz.txt
+-rwxr-xr-x  1 root  wheel    26882 Jul 19  2021 mob_names_de.txt
+-rwxr-xr-x  1 root  wheel    24756 Jul 22  2021 mob_names_dk.txt
+-rwxr-xr-x  1 root  wheel    27055 Jul 22  2021 mob_names_es.txt
+-rwxr-xr-x  1 root  wheel    26790 Jul 20  2021 mob_names_fr.txt
+-rwxr-xr-x  1 root  wheel    27421 Jul 22  2021 mob_names_gr.txt
+-rwxr-xr-x  1 root  wheel    25183 Jul 19  2021 mob_names_hu.txt
+-rwxr-xr-x  1 root  wheel    27824 Jul 22  2021 mob_names_it.txt
+-rwxr-xr-x  1 root  wheel    26102 Jul 22  2021 mob_names_nl.txt
+-rwxr-xr-x  1 root  wheel    26305 Jul 22  2021 mob_names_pl.txt
+-rwxr-xr-x  1 root  wheel    26721 Jul 22  2021 mob_names_pt.txt
+-rwxr-xr-x  1 root  wheel    26626 Jul 22  2021 mob_names_ro.txt
+-rwxr-xr-x  1 root  wheel    26359 Jul 22  2021 mob_names_ru.txt
+-rwxr-xr-x  1 root  wheel    25756 Jul 22  2021 mob_names_tr.txt
+-rwxr-xr-x  1 root  wheel   291178 Nov  6  2021 mob_proto.txt
+
+==== candidatos texto ====
+/usr/metin2/server/share/locale/english/map/index
+/usr/metin2/server/share/locale/english/group.txt
+/usr/metin2/server/share/locale/english/translate.lua
+/usr/metin2/server/share/locale/english/quest/make.py
+/usr/metin2/server/share/locale/english/quest/test.py
+/usr/metin2/server/share/locale/english/quest/locale.lua
+/usr/metin2/server/share/locale/english/quest/ingame_message.quest
+/usr/metin2/server/share/locale/english/quest/xxx_kids_day_quiz.quest
+/usr/metin2/server/share/locale/english/oxquiz.lua
+/usr/metin2/server/share/locale/english/locale_string.txt
+/usr/metin2/server/share/locale/english/locale_string_gr.txt
+/usr/metin2/server/share/locale/english/locale_string_it.txt
+/usr/metin2/server/share/locale/english/translate_dk.lua
+/usr/metin2/server/share/locale/english/translate_it.lua
+/usr/metin2/server/share/locale/english/translate_gr.lua
+/usr/metin2/server/share/locale/english/locale_string_dk.txt
+/usr/metin2/server/share/locale/english/translate_pt.lua
+/usr/metin2/server/share/locale/english/locale_string_pt.txt
+/usr/metin2/server/share/locale/english/locale_string_de.txt
+/usr/metin2/server/share/locale/english/translate_de.lua
+/usr/metin2/server/share/locale/english/locale_string_es.txt
+/usr/metin2/server/share/locale/english/locale_string_fr.txt
+/usr/metin2/server/share/locale/english/translate_es.lua
+/usr/metin2/server/share/locale/english/translate_pl.lua
+/usr/metin2/server/share/locale/english/translate_ro.lua
+/usr/metin2/server/share/locale/english/translate_tr.lua
+/usr/metin2/server/share/locale/english/translate_fr.lua
+/usr/metin2/server/share/locale/english/translate_hu.lua
+/usr/metin2/server/share/locale/english/translate_nl.lua
+/usr/metin2/server/share/locale/english/locale_string_nl.txt
+/usr/metin2/server/share/locale/english/locale_string_pl.txt
+/usr/metin2/server/share/locale/english/locale_string_ro.txt
+/usr/metin2/server/share/locale/english/locale_string_tr.txt
+/usr/metin2/server/share/locale/english/translate_cz.lua
+/usr/metin2/server/share/locale/english/oxquiz_germany.lua
+/usr/metin2/server/share/locale/english/locale_string_hu.txt
+/usr/metin2/server/share/locale/english/locale_string_cz.txt
+
+==== tamano ====
+ 84M	/usr/metin2/server/share/locale
+3.9M	/usr/metin2/server/share/conf

@@ -439,3 +439,25 @@ demás documentos), sino **qué se decidió, qué falló y por qué**.
 - **Regla nueva**: de un `CONFIG` se publican solo las líneas necesarias, y
   siempre pasando `sanitize.sh` + `git diff` antes del commit.
 
+
+## 2026-12-15 - D02 verificado: la fuente no basta, hay que compilar
+
+- El usuario edito `hair.quest` correctamente (2 lineas `notice(...)` dentro de
+  `when login`) y reinicio, pero no se vio el mensaje. No era error de edicion.
+- **Causa real**: este serverfile ejecuta quests precompiladas en
+  `quest/object/`, no el `.quest` fuente. `object/` tenia objetos de 2022 y los
+  directorios por vnum de `hair` existian ahi; `procstat` no mostro ningun
+  `game` abriendo `hair.quest`.
+- `make.py` confirma el flujo: borra `object/`, corre `pre_qc` y compila con
+  `./qc` cada quest de `locale_list`. Para una prueba se compilo solo
+  `hair.quest` (sin `make.py`, para no recompilar todo).
+- Compilacion verificada: `object/notarget/login/hair.start` quedo con fecha
+  Dec 15 18:08. Tras reiniciar y reloguear, el mensaje se vio en juego.
+- El usuario decidio **dejar el mensaje**: es su primer cambio real y no
+  estorba. Quedan como red de seguridad `hair.quest.bak-d01` (fuente) y
+  `object.bak-d02` (objetos).
+- Lecciones practicas: en `tcsh` usar `setenv TERM xterm-256color` (no
+  `export`) y `>& /dev/null` (no `2>/dev/null`). `ee` funciona en FreeBSD;
+  `vi`/`ee` fallan si `TERM` es `xterm-ghostty` y no esta en termcap.
+- Guia `pasos/2026-12-01-d02-edita-tu-primer-texto.md` corregida para reflejar
+  el ciclo real: editar -> compilar (`pre_qc` + `qc`) -> reiniciar -> reloguear.

@@ -1,9 +1,15 @@
 # D02 — Tu primer texto editado a mano
 
-> **Estado:** listo para hacer · **Fecha:** 2026-12-01
+> **Estado:** verificado (2026-12-15) · **Fecha:** 2026-12-01, corregido 2026-12-15
 > **Fase:** D — primer cambio de texto visible
 > **Riesgo:** bajo. Un solo archivo, con copia `.bak` y vuelta atrás clara.
 > **Modo:** lo editas **tú**. Este documento enseña; no trae el archivo hecho.
+
+> **Corrección importante (2026-12-15):** en este serverfile las quests **no se
+> ejecutan desde el `.quest` fuente**. El servidor carga los objetos
+> precompilados de `quest/object/`. Por eso editar y reiniciar no basta: hay que
+> compilar la quest. La guía original se dejó como estaba hasta comprobarlo en
+> real; abajo queda el ciclo correcto.
 
 ## Qué vas a conseguir
 
@@ -26,7 +32,8 @@ al mundo**, sin exigir nivel, NPC ni estado de misión.
 | **`hair.quest`** | **`when login`** | **sí, cualquier nivel** |
 
 El texto va a `notice("...")`, que es una función de quest: manda un mensaje de
-sistema al jugador. No hay que compilar nada.
+sistema al jugador. **Sí hay que compilar**: la fuente `.quest` se compila a
+`quest/object/` y el servidor carga esos objetos.
 
 ## Antes de empezar
 
@@ -175,10 +182,46 @@ cp -p hair.quest.bak-d01 hair.quest
 
 y vuelves a empezar. No hay prisa.
 
+## 6b. Compilar la quest (paso real)
+
+Aqu? es donde la gu?a original fallaba. El servidor **no lee** `hair.quest`;
+lee los objetos de `quest/object/`. Si no compilas, reiniciar no sirve de nada.
+
+En este serverfile root usa `tcsh`. `2>/dev/null` **no funciona** en `tcsh`
+(da `Ambiguous output redirect`); el equivalente es `>& /dev/null`. Para la
+compilaci?n, lo m?s c?modo es entrar a `sh` un momento.
+
+Haz copia de los objetos compilados (solo la primera vez):
+
+```sh
+cp -a object object.bak-d02
+ls -ld object object.bak-d02
+```
+
+Compila **solo** `hair.quest` (no uses `make.py`: hace 
+m -rf object y
+recompila todo):
+
+```sh
+sh
+cd /usr/metin2/server/share/locale/english/quest
+python2.7 -c "import pre_qc,os,sys; line='hair.quest\n'; r=pre_qc.run(line); fn=('pre_qc/'+line) if r else line; print 'pre_qc=',r,'file=',fn.strip(); sys.exit(os.system('./qc '+fn))"
+exit
+```
+
+Si sale error, **no reinicies**. Pega el error y revísalo.
+
+Confirma que el objeto de login se regeneró (la fecha debe ser de ahora):
+
+```sh
+ls -lt object/notarget/login/hair.start | head
+```
+
+Ese archivo es el que corresponde al when login de hair.quest.
 ## 7. Reiniciar el servidor
 
-Las quests se cargan **al arrancar** los procesos del juego: hasta que no
-reinicies, el servidor sigue con el texto viejo.
+Los objetos de quest se cargan **al arrancar** los procesos del juego. Como ya
+compilaste, ahora sí: reinicia para que `game` lea el objeto nuevo.
 
 ```sh
 cd /usr/metin2/server
@@ -232,15 +275,21 @@ mensajes del servidor) debe aparecer tu frase.
 
 ## 11. Vuelta atrás (siempre disponible)
 
+Vuelve la fuente y recompila (porque el servidor lee `object/`, no la fuente):
+
 ```sh
 cd /usr/metin2/server/share/locale/english/quest
 cp -p hair.quest.bak-d01 hair.quest
+sh
+python2.7 -c "import pre_qc,os,sys; line='hair.quest\n'; r=pre_qc.run(line); fn=('pre_qc/'+line) if r else line; print 'pre_qc=',r,'file=',fn.strip(); sys.exit(os.system('./qc '+fn))"
+exit
 cd /usr/metin2/server
 sh close.sh
 sh start.sh
 ```
 
-El servidor queda como estaba, con el texto original.
+Si prefieres volver tambi?n los objetos enteros: 
+m -rf object && mv object.bak-d02 object.
 
 ## 12. Guardar la evidencia (opcional)
 
@@ -268,9 +317,11 @@ git push
 1. Las quests viven en `/usr/metin2/server/share/locale/english/quest/`.
 2. `grep -n` encuentra; `sed -n` muestra; `diff` compara.
 3. `cp -p` antes de editar es la costumbre que evita sustos.
-4. `ee` basta para editar en FreeBSD.
-5. Los cambios de quest se aplican **al reiniciar** el servidor.
-6. `when login` + `notice()` es el «hola mundo» del servidor.
+4. `ee` basta para editar en FreeBSD (`setenv TERM xterm-256color` si vienes de Ghostty).
+5. La fuente `.quest` se compila con `pre_qc` + `./qc` y el servidor carga `quest/object/`.
+6. El cambio real es: editar -> compilar -> reiniciar -> reloguear.
+7. `when login` + `notice()` es el "hola mundo" del servidor.
+8. `tcsh` no es `bash`: usa `setenv`, y los errores se redirigen con `>& /dev/null`.
 
 ## Reglas que no se rompen
 
